@@ -1,0 +1,40 @@
+13:10:48 budget (App token, limit 15000): core 11971, graphql 9928, queue 14505, busy 11/32
+13:10:48 budget pace: 269 calls/min, 42 min to reset, slots allowed 32
+13:10:53 merger: prepared sparse checkout for slot 12
+13:10:58 merger: prepared sparse checkout for slot 13
+13:11:03 budget (App token, limit 15000): core 14211, graphql 9696, queue 14505, busy 13/32
+13:11:06 merger: prepared sparse checkout for slot 14
+13:11:13 merger: prepared sparse checkout for slot 15
+13:11:19 budget (App token, limit 15000): core 11697, graphql 9928, queue 14574, busy 15/32
+13:11:20 merger: prepared sparse checkout for slot 16
+13:11:31 merger: prepared sparse checkout for slot 17
+13:11:34 budget (App token, limit 15000): core 11576, graphql 9927, queue 14574, busy 17/32
+13:11:34 budget pace: 340 calls/min, 41 min to reset, slots allowed 25
+13:11:39 merger: prepared sparse checkout for slot 18
+13:11:44 merger: prepared sparse checkout for slot 19
+13:11:48 budget (App token, limit 15000): core 11475, graphql 9923, queue 14534, busy 19/32
+13:11:48 budget pace: 370 calls/min, 41 min to reset, slots allowed 23
+13:11:49 merger: prepared sparse checkout for slot 20
+13:11:53 merger: prepared sparse checkout for slot 21
+13:12:00 merger: prepared sparse checkout for slot 22
+13:12:04 budget (App token, limit 15000): core 11393, graphql 9922, queue 14534, busy 22/32
+13:12:04 budget pace: 349 calls/min, 41 min to reset, slots allowed 24
+13:12:19 merger: prepared sparse checkout for slot 23
+13:12:19 budget (App token, limit 15000): core 11367, graphql 9920, queue 14534, busy 22/32
+13:12:19 budget pace: 267 calls/min, 40 min to reset, slots allowed 32
+13:13:04 pending: incomplete GitHub listing, retaining published snapshot
+13:13:04 budget (App token, limit 15000): core 11310, graphql 9913, queue 14794, busy 22/32
+13:13:09 merger: prepared sparse checkout for slot 2
+13:13:19 merger: prepared sparse checkout for slot 1
+13:13:20 budget (App token, limit 15000): core 11273, graphql 9912, queue 14890, busy 2/32
+13:13:20 budget pace: 138 calls/min, 39 min to reset, slots allowed 32
+13:13:26 merger: prepared sparse checkout for slot 3
+13:13:30 merger: prepared sparse checkout for slot 5
+13:13:31 merger: prepared sparse checkout for slot 4
+13:13:34 budget (App token, limit 15000): core 11218, graphql 9910, queue 14890, busy 5/32
+13:13:34 budget pace: 170 calls/min, 39 min to reset, slots allowed 32
+13:13:43 merger: prepared sparse checkout for slot 6
+13:13:43 merger: prepared sparse checkout for slot 7
+13:13:48 merger: prepared sparse checkout for slot 8
+13:13:50 budget (App token, limit 15000): core 11127, graphql 9904, queue 14915, busy 8/32
+13:13:50 budget pace: 227 calls/min, 39 min to reset, slots allowed 32
