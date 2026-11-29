@@ -1,0 +1,11 @@
+Internal endpoint audit — not human upstream review.
+
+Exact candidate SHA256 cd5e6e587715f6b5562f4ac8f4bf5467f387b82d7429b4347e1743c801aec904 is byte-identical to the root review-checkout statement. No concrete translation error found.
+
+The four inequalities and p≠q give exactly the source section5 first-bullet range, via p=n−l1,q=n−l2,m=n+k_i−l_i. Complex coefficients match the original paper. Tower inclusion is the permutation embedding a↦(a,1;even). Balancing is [ga,k]=[g,ak]. Exterior action [g,k]↦[ug,kv⁻¹] makes the equivariant linear maps the intended tensor-bimodule Hom. Its literal group-algebra-balanced tensor identification is supplied by the companion, not assumed inside a definition.
+
+Recursive overlap/disjoint double-coset and partial-conjugation data match the English proof. Odd partial representatives are the required normalized (cosetrep,b;swap). Sym2.out chooses an unordered-pair ordering; this is allowed by base-representative invariance and does not change full averages. The endpoint prescribes every basis vector on every pure source tensor as sum_{a∈A_p}ga r⊗d a⁻¹h, balanced over q. The exact Nat dimension formula agrees with the English symmetric rational formula: the first division is exact and c_min≥1.
+
+No edit required by this mathematical audit. Draft PR wording must explicitly say section5 first-bullet vector-space/basis result, not complete category description. Human maintainers still must approve the narrower precise source-subquestion scope for the existing broad catalogue ID. This audit does not substitute for that review, official check-proof, novelty review or a formal equivalence of entire natural-transformation categories. Compiler/axiom check and the evolving pinned4.33 companion remain parent-owned.
+
+Exact per-definition locators, hashes, ten checks and reading limits are in first-formalization-endpoint-audit.json.

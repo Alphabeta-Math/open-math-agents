@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\kk}{\mathbb{k}}
+\newcommand{\A}{A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HomB}{\operatorname{Hom}}
+\title{Explicit mixed induction--restriction Hom spaces in the binary wreath tower}
+\author{Standalone English proof draft}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The English vector-space argument below and its Lean counterpart are complete. The actual tensor-bimodule Hom basis, recursive orbit labels, closed dimension formulas, and displayed full-average formula on every pure tensor have passed native Lean compilation and standard-axiom audits. No native workflow acceptance, worldwide novelty, complete category presentation, or solution of every question in the source paper is claimed.
+
+\section{Setting and statement}
+Let $\kk$ be a field of characteristic zero. Define finite groups
+\[
+ A_0=1,\qquad A_{j+1}=(A_j\times A_j)\rtimes C_2,
+\]
+where the nonidentity element of $C_2$ interchanges the two factors. Write
+\[
+ (a,b;0)(c,d;\delta)=(ac,bd;\delta),\qquad
+ (a,b;1)(c,d;\delta)=(ad,bc;1+\delta).
+\]
+Parity is calculated modulo two. The inclusion $A_j\hookrightarrow A_{j+1}$ is $a\mapsto(a,1;0)$; all embeddings between levels are composites of these inclusions. Thus this is the permutation embedding used by Im--O\u{g}uz \cite[\S2, pp.~3--6]{IO}. Put
+\[
+ N_j=|A_j|,\qquad c_j=\#\{\text{conjugacy classes of }A_j\}.
+\]
+In particular $N_0=c_0=1$, $N_{j+1}=2N_j^2$.
+
+Fix nonnegative integers $m,n,p,q$ with $p,q\leq\min(m,n)$. Define bimodules with left algebra $\kk[A_m]$ and right algebra $\kk[A_n]$ by
+\[
+ B_p=\kk[A_m]\otimes_{\kk[A_p]}\kk[A_n],\qquad
+ B_q=\kk[A_m]\otimes_{\kk[A_q]}\kk[A_n].
+\]
+All Hom spaces below consist of bimodule-linear maps. Set $s=\min(p,q)$ and $t=\max(p,q)$, and write
+\begin{align*}
+ F(s,m)&=\left(\prod_{j=s}^{m-1}N_j\right)
+             \bigl(c_s+2^{m-s}-1\bigr),\\
+ \alpha&=\prod_{j=t}^{n-1}N_j
+          =\frac{N_n}{2^{n-t}N_t},\\
+ \beta&=\frac{N_n-\alpha N_t}{N_pN_q}
+        =\frac{N_n-N_n/2^{n-t}}{N_pN_q}.
+\end{align*}
+Empty products equal one. The quotients in these formulas are rational-number expressions for integers, as the constructions below prove.
+
+\begin{theorem}[Mixed-Hom basis and dimension]\label{thm:main}
+The recursively specified sets $\mathcal D^+_{q,p;n}$, $\mathcal D^-_{q,p;n}$ and $\mathcal O_{s,m}$ defined below index a basis of $\HomB(B_p,B_q)$ by
+\[
+ \bigl(\mathcal D^+_{q,p;n}\times\mathcal O_{s,m}\bigr)
+ \;\sqcup\;
+ \bigl(\mathcal D^-_{q,p;n}\times A_m\bigr).
+\]
+For a label $(d,r)$ in this set, let $d\in A_n$ and $r\in A_m$ denote its specified representatives. Its basis map is
+\begin{equation}\label{eq:basis}
+ f_{d,r}(g\otimes k)
+   =\sum_{h\in A_p}ghr\otimes dh^{-1}k
+ \quad(g\in A_m,\ k\in A_n),
+\end{equation}
+with the target tensors balanced over $\kk[A_q]$. Consequently
+\begin{align}
+ \dim_\kk\HomB(B_p,B_q)
+  &=\alpha F(s,m)+\beta N_m\label{eq:dimension-first}\\
+  &=\frac{N_mN_n}{N_pN_q}
+       \left(1+\frac{c_s-1}{2^{m+n-p-q}}\right).
+       \label{eq:dimension-symmetric}
+\end{align}
+In particular the dimension is symmetric under interchange of $m,n$, and under interchange of $p,q$.
+\end{theorem}
+The theorem describes the vector spaces and explicit maps. It does not provide composition constants in these bases or a local diagrammatic presentation of the whole category.
+
+\section{Recursive representatives}
+All labels below have specified group representatives. A total order on each finite conjugacy-label set is used only to order unordered pairs. It can be fixed recursively: the singleton at level zero has its unique order; at each later level place the even tag before the odd tag and compare the constituent preceding-level labels lexicographically.
+
+\subsection{Left and right cosets}
+For $p\leq j$ define a set $\mathcal L_{p,j}$ of representatives of left cosets $A_p\backslash A_j$ recursively. Put $\mathcal L_{p,p}=\{1\}$ and
+\[
+ \mathcal L_{p,j+1}
+  =\{(a,b;\eps):a\in\mathcal L_{p,j},\ b\in A_j,
+                                      \ \eps\in\{0,1\}\}.
+\]
+Set $\mathcal R_{p,j}=\{a^{-1}:a\in\mathcal L_{p,j}\}$, representatives of the right cosets $A_j/A_p$.
+
+\begin{lemma}\label{lem:cosets}
+These are complete sets of representatives without repetition. Every element of $A_j$ has a unique expression $h\ell$ with $h\in A_p$ and $\ell\in\mathcal L_{p,j}$. Moreover
+\[
+ |\mathcal L_{p,j}|=|\mathcal R_{p,j}|=N_j/N_p.
+\]
+\end{lemma}
+\begin{proof}
+At the base $j=p$ this is immediate. Left multiplication by $(h,1;0)$ sends $(a,b;\eps)$ to $(ha,b;\eps)$ for either parity. The induction hypothesis applied to $a$ therefore gives existence and uniqueness of the displayed representatives and of $h$. Taking inverses proves the right-coset assertion. Counting the unique decomposition gives the cardinality.
+\end{proof}
+
+\subsection{Double cosets}
+Write $\mathcal D_{q,p;j}$ for representatives of $A_q\backslash A_j/A_p$, starting at $j=t$. Define
+\[
+ \mathcal D_{q,p;t}=\{1\},\qquad
+ \mathcal D^+_{q,p;t}=\{1\},\qquad
+ \mathcal D^-_{q,p;t}=\varnothing.
+\]
+For $j\geq t$ define the next representative set as the disjoint union
+\begin{align*}
+ \mathcal D_{q,p;j+1}
+ ={}&\{(d,b;0):d\in\mathcal D_{q,p;j},\ b\in A_j\}\\
+ &\sqcup\{(\ell,r;1):\ell\in\mathcal L_{q,j},\ r\in\mathcal R_{p,j}\}.
+\end{align*}
+The subset $\mathcal D^+$ consists of the even extensions $(d,b;0)$ of labels already in $\mathcal D^+$. Its complement is $\mathcal D^-$. Thus a plus label descends only through even steps to the base representative $1$; a minus label has at least one odd step.
+
+\begin{lemma}\label{lem:double}
+The set $\mathcal D_{q,p;j}$ represents all double cosets without repetition. For its specified representative $d$:
+\begin{enumerate}
+\item if $d\in\mathcal D^+$, then $d$ centralizes the embedded $A_t$ and
+\[
+ A_p\cap d^{-1}A_qd=A_s;
+\]
+\item if $d\in\mathcal D^-$, then $A_p\cap d^{-1}A_qd=1$.
+\end{enumerate}
+At level $n$, the plus and minus sets have cardinalities $\alpha$ and $\beta$.
+\end{lemma}
+\begin{proof}
+At $j=t$, one of $A_p,A_q$ is all of $A_t$, so there is just one double coset, represented by $1$. At the next level left multiplication by $(h,1;0)$, $h\in A_q$, and right multiplication by $(k,1;0)$, $k\in A_p$, act as
+\[
+ (a,b;0)\longmapsto(ha k,b;0),\qquad
+ (a,b;1)\longmapsto(ha,bk;1).
+\]
+They preserve parity. The even classification is the previous double-coset classification together with the unchanged second coordinate. The odd classification is an independent left coset in the first coordinate and right coset in the second. Lemma~\ref{lem:cosets} proves existence and uniqueness at each step.
+
+A plus representative centralizes $A_t$ by induction: it starts at $1$, and an even extension $(d,b;0)$ commutes with $(h,1;0)$ whenever $d$ commutes with $h$. It therefore centralizes both $A_p,A_q$, whose intersection is $A_s$. For an odd representative, conjugation carries the left-factor subgroup to a subgroup of the right factor; intersection with the other left-factor subgroup is trivial. An even extension preserves the previous intersection. This proves both cases for every minus representative as well.
+
+The number of plus representatives starts at one and is multiplied by $N_j$ at each extension. It is $\alpha$. A double coset $A_qdA_p$ has size
+\[
+ \frac{N_qN_p}{|A_p\cap d^{-1}A_qd|}.
+\]
+This follows by counting the fibres of $(a,b)\mapsto adb$ from $A_q\times A_p$: every fibre has the intersection's cardinality. The plus size is $N_pN_q/N_s=N_t$ and the minus size is $N_pN_q$. Since the double cosets partition $A_n$, their counts satisfy
+\[
+ N_n=\alpha N_t+|\mathcal D^-_{q,p;n}|N_pN_q.
+\]
+This gives $\beta$, including its integrality.
+\end{proof}
+
+\subsection{Conjugacy and partial-conjugation labels}
+Define conjugacy labels $\mathcal C_j$ and their representatives recursively. Start with $\mathcal C_0=\{1\}$. At the next level take the disjoint union of
+\[
+ \{\{\lambda,\mu\}:\lambda,\mu\in\mathcal C_j\}
+ \quad\text{and}\quad \mathcal C_j.
+\]
+The first kind has representative $(c_\lambda,c_\mu;0)$, putting the labels in the fixed order, and the second kind has representative $(c_\lambda,1;1)$.
+
+\begin{lemma}\label{lem:classes}
+These give every conjugacy class once. In particular
+\[
+ c_0=1,\qquad c_{j+1}=\frac{c_j(c_j+3)}2.
+\]
+\end{lemma}
+\begin{proof}
+Even elements $(a,b;0)$ are conjugated by the base group independently in each coordinate, and conjugation by the swap exchanges coordinates. Their classes are therefore unordered pairs of classes of $A_j$.
+
+For odd elements, conjugation by $(1,b^{-1};0)$ sends $(a,b;1)$ to $(ab,1;1)$. Conjugation by $(x,y;0)$ changes the product of the coordinates to $xabx^{-1}$. Conjugation by the swap exchanges $ab$ with $ba$, which is conjugate to $ab$. Thus the conjugacy class of $ab$ is invariant under all conjugations. Conversely its conjugacy suffices to conjugate the normalized representatives, using $(x,x;0)$. This proves the odd classification and uniqueness. Parity separates the two kinds. Counting unordered pairs with repetition gives $c_j(c_j+1)/2$, and counting odd labels adds $c_j$.
+\end{proof}
+
+For fixed $s$ and $j\geq s$, let $\mathcal O_{s,j}$ label representatives for conjugation by the embedded $A_s$ on $A_j$. Put $\mathcal O_{s,s}=\mathcal C_s$. Recursively use the disjoint union
+\begin{align*}
+ \mathcal O_{s,j+1}={}&
+   \{(r,b;0):r\in\mathcal O_{s,j},\ b\in A_j\}\\
+ &\sqcup\{(\ell,b;1):\ell\in\mathcal L_{s,j},\ b\in A_j\}.
+\end{align*}
+Here labels on the right mean their specified representatives.
+
+\begin{lemma}\label{lem:partial}
+These give each $A_s$-conjugation orbit once, and $|\mathcal O_{s,m}|=F(s,m)$.
+\end{lemma}
+\begin{proof}
+For $h\in A_s$, the conjugation formulas are
+\[
+ (a,b;0)\longmapsto(hah^{-1},b;0),\qquad
+ (a,b;1)\longmapsto(ha,bh^{-1};1).
+\]
+The even classification follows by induction. In the odd case write $a=h_0\ell$ uniquely using Lemma~\ref{lem:cosets}. Conjugating by $h_0^{-1}$ gives $(\ell,bh_0;1)$. If two such representatives are conjugate, their first coordinates lie in the same left coset, so they have the same $\ell$; then $h\ell=\ell$ forces $h=1$ and their second coordinates agree. Thus the labels are complete and unique. Equivalently the odd action is free.
+
+Let $f_j=|\mathcal O_{s,j}|$. The recursion gives
+\[
+ f_s=c_s,\qquad f_{j+1}=N_jf_j+\frac{N_j^2}{N_s}.
+\]
+Put $P_j=\prod_{r=s}^{j-1}N_r$. From $N_{j+1}=2N_j^2$, induction gives
+\begin{equation}\label{eq:product}
+ P_j=\frac{N_j}{2^{j-s}N_s}.
+\end{equation}
+Dividing the recurrence by $P_{j+1}=P_jN_j$ gives
+\[
+ \frac{f_{j+1}}{P_{j+1}}=\frac{f_j}{P_j}+2^{j-s}.
+\]
+Summing the geometric progression yields
+$f_m=P_m(c_s+2^{m-s}-1)=F(s,m)$.
+\end{proof}
+
+The representative of each prescribed conjugacy class at the base may also be chosen arbitrarily within that class. All higher coset and partial-orbit representatives use the coordinate recursions above. A change within the specified residual orbit leaves the full group average unchanged: if the new point is obtained by acting by $h_0$, replace the summation index $h$ by $hh_0$. This is also proved in Lean, so the harmless base representative choice does not change the displayed basis maps.
+
+\section{From labels to all bimodule maps}
+Let
+\[
+ X_q=A_m\times_{A_q}A_n
+\]
+be the balanced set, with relation $[ga,k]=[g,ak]$ for $a\in A_q$. The vector space $\kk[X_q]$ is naturally $B_q$: choosing $\mathcal L_{q,n}$ expresses every $k\in A_n$ uniquely as $a\ell$, and identifies both spaces with the direct sum, indexed by $\ell\in\mathcal L_{q,n}$, of copies of $\kk[A_m]$. This proves that distinct balanced-set points are a basis, not merely spanning tensors.
+
+The group $A_p$ acts on $X_q$ by
+\[
+ h\cdot[g,k]=[hg,kh^{-1}].
+\]
+The balancing relation shows this is well defined. It agrees with conjugation by the outer left and right $A_p$ actions on $B_q$.
+
+\begin{lemma}[Evaluation]\label{lem:evaluation}
+The assignment $f\mapsto f(1\otimes1)$ is a linear bijection
+\[
+ \HomB(B_p,B_q)\ \cong\ (\kk[X_q])^{A_p}.
+\]
+Its inverse sends $y$ to the map $g\otimes k\mapsto gyk$.
+\end{lemma}
+\begin{proof}
+Bimodule linearity determines $f$ from $y=f(1\otimes1)$. The balancing equality $h\otimes1=1\otimes h$ for $h\in A_p$ implies $hy=yh$, precisely the invariant condition. Conversely that equality makes $g\otimes k\mapsto gyk$ balanced over every group-basis element of $\kk[A_p]$, and hence over the whole algebra by linearity. It is left and right linear, and the two constructions are inverse.
+\end{proof}
+
+\begin{lemma}[Orbit fibres]\label{lem:fibres}
+The $A_p$-orbits in $X_q$ are indexed without repetition by
+\[
+ (\mathcal D^+_{q,p;n}\times\mathcal O_{s,m})
+ \sqcup(\mathcal D^-_{q,p;n}\times A_m),
+\]
+with representative $[r,d]$ for the label $(d,r)$.
+\end{lemma}
+\begin{proof}
+The double coset $A_qkA_p$ is invariant under balancing and the $A_p$ action. Fix its representative $d$. Write $k=a d b$ with $a\in A_q,b\in A_p$. Then
+\[
+ [g,k]=[ga,db],
+\]
+and acting by $b$ carries this point to $[bga,d]$. Thus every orbit in this fibre meets the slice $\{[r,d]:r\in A_m\}$.
+
+To determine exactly when two slice points are in one orbit, observe that
+\[
+ h\cdot[r,d]=[hr,dh^{-1}].
+\]
+It can be balanced back to a point with second coordinate $d$ exactly when
+$a=dh^{-1}d^{-1}\in A_q$, in which case the new first coordinate is
+\[
+ hr\,dh^{-1}d^{-1}.
+\]
+For completeness, equality of two balanced points means
+$[x,k]=[xa,a^{-1}k]$ for some $a\in A_q$: this follows directly from the free group action defining the balanced quotient. Applying that criterion proves both the necessity and sufficiency just stated. Hence the residual acting group is exactly
+\[
+ I_d=A_p\cap d^{-1}A_qd.
+\]
+If $d$ is a minus representative this group is trivial, so each $r\in A_m$ gives a separate orbit. If $d$ is plus, Lemma~\ref{lem:double} gives $I_d=A_s$ and $dh^{-1}d^{-1}=h^{-1}$; the residual action is exactly $r\mapsto hrh^{-1}$. Lemma~\ref{lem:partial} then gives precisely $\mathcal O_{s,m}$. This proves existence and uniqueness in all fibres.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For any finite group acting on a finite set, a vector in its permutation module is invariant precisely when its coefficients are constant on each orbit. The sums over distinct points of each orbit are therefore a basis of the invariant subspace: they span every invariant vector, and have pairwise disjoint nonempty supports.
+
+By Lemma~\ref{lem:fibres}, our labels index exactly those orbits. The vector
+\[
+ y_{d,r}=\sum_{h\in A_p}[hr,dh^{-1}]
+\]
+is invariant, by reindexing $h$ under left multiplication. Each point of its orbit occurs exactly $|\operatorname{Stab}_{A_p}([r,d])|$ times: the elements carrying a fixed representative to a given point form one coset of its stabilizer. That positive integer is nonzero and invertible in $\kk$. Thus the $y_{d,r}$ are nonzero rescalings of the distinct-orbit-sum basis, and are themselves a basis.
+
+Lemma~\ref{lem:evaluation} turns them into exactly the maps in \eqref{eq:basis}. It also proves these maps are well defined and bimodule-linear. Their spanning and independence follow from that linear bijection and the invariant-space basis just proved. Counting labels with Lemmas~\ref{lem:double} and~\ref{lem:partial} gives \eqref{eq:dimension-first}.
+
+For the simplified formula, $N_pN_q=N_sN_t$. Applying \eqref{eq:product} to both intervals gives
+\[
+ \alpha F(s,m)
+ =\frac{N_mN_n}{N_pN_q}
+    \frac{c_s+2^{m-s}-1}{2^{m+n-s-t}},\qquad
+ \beta N_m=\frac{N_mN_n}{N_pN_q}(1-2^{-(n-t)}).
+\]
+The terms $2^{-(n-t)}$ cancel after addition, and $s+t=p+q$, yielding \eqref{eq:dimension-symmetric}.
+\end{proof}
+
+\section{Boundary cases and exact source application}
+No nontriviality assumption on any $A_j$ is required. At $m=n=p=q=0$ the result is dimension one. At $p=q=0$ the dimension is $N_mN_n$; at $p=q=m=n$ it is $c_n$. If $n=t$, the minus-label set is empty. The case $n>m$ also requires no extra conjugator: plus representatives already centralize $A_t$ in $A_n$, and their residual action is literally conjugation by $A_s\leq A_m$. One must not reason from the support of the trivial group $A_0$ as if it were a nontrivial subtree group.
+
+For an original-paper pair
+\[
+ \operatorname{Ind}^{k_1}\operatorname{Res}^{l_1},\qquad
+ \operatorname{Ind}^{k_2}\operatorname{Res}^{l_2}
+\]
+starting at $A_n$, assume $0\leq l_i\leq n$ and $k_1-l_1=k_2-l_2$. Set
+\[
+ m=n+k_i-l_i,\qquad p=n-l_1,\qquad q=n-l_2.
+\]
+Then $k_1=m-p$, $k_2=m-q$, so $p,q\leq\min(m,n)$ and the two objects have exactly the tensor models $B_p,B_q$ used above. Conversely every allowed quadruple $(m,n,p,q)$ gives such objects with $k_1=m-p,l_1=n-p,k_2=m-q,l_2=n-q$. The condition $k_1\ne k_2$ is exactly $p\ne q$.
+
+The source fixes these tensor models in \cite[\S4.2, p.~15]{IO}, says on p.~17 that it lacks an explicit mixed-Hom description, and lists that question again in \cite[\S5, p.~19, first bullet]{IO}. The recursive representatives and the actual maps \eqref{eq:basis}, rather than only a generic orbit-enumeration algorithm or dimension count, supply the vector-space description for this entire parameter range. This does not assert that the result was previously unknown throughout the literature.
+
+\section{Separate source corrections and formal status}
+The proof above does not assume the tensor-factor decomposition asserted in the source's \S4.3. It also does not import the printed higher-orbit count in Proposition~3.15: at its $k=0$ the printed $a_0=0$ contradicts Proposition~3.13. Our independent recurrence gives instead
+\[
+ \#(A_s\backslash_{\mathrm{conj}}A_{s+k+1})
+ =\left(\prod_{j=s}^{s+k}N_j\right)
+    (c_s+2^{k+1}-1),
+\]
+corresponding to $a_0=1$. The individual conjugate tensors printed in Proposition~4.3 are not used as an invariant basis; here the invariant vectors are actual group averages, with their nonzero stabilizer multiplicities explicitly justified.
+
+The embedded tower and coset normal forms, double-coset classification and residual intersections, partial conjugation orbits, algebra-balanced tensor model, Hom evaluation equivalence, assembled mixed-Hom basis, exact full-average maps and both dimension formulas are now proved in Lean. Over fields of positive characteristic the unnormalized full-group sums in \eqref{eq:basis} can vanish. The distinct-orbit coefficient basis remains valid over every field; the displayed full-average basis is claimed only in characteristic zero.
+
+\section{Lean correspondence and prerequisites}
+The Lean development uses Mathlib's actual regular wreath products, subgroup and double-coset quotients, finite-support modules, tensor products, linear equivalences and bases. The balanced tensor is the quotient by all group-algebra balancing relations; its identification with the balanced-set module and its exterior actions are proved. The coefficient-function basis works over any field; the displayed unnormalized full averages use characteristic zero exactly as stated above.
+
+The important correspondences are:
+\begin{itemize}
+\item Lemmas~\ref{lem:cosets}--\ref{lem:double}: \texttt{TowerDoubleCosets}, with literal coordinate-recursive representatives, coverage, distinctness, overlap centralization and trivial disjoint residual intersections.
+\item Lemmas~\ref{lem:classes}--\ref{lem:partial}: \texttt{WreathConjugacyLabels} and \texttt{WreathPartialLabels}, proved equivalences of actual orbit quotients to the explicit recursive label types.
+\item Lemma~\ref{lem:evaluation}: \texttt{SpanHomInvariants} and \texttt{TensorSpanCoordinates}, including the actual algebra-balanced tensor and its actions.
+\item Lemma~\ref{lem:fibres}: \texttt{MixedOrbitSlice}, \texttt{WreathMixedSlices}, and \texttt{TowerMixedQuotient}; no classification assumption remains.
+\item Theorem~\ref{thm:main}: \texttt{WreathMixedHomBasis} and \texttt{WreathMixedHomAverageBasis}, including the exact full-average formula on every pure tensor.
+\item The closed counts are proved in \texttt{TreeMixedCard}. The main declarations \texttt{dimension} and \texttt{dimension\_rational} are in namespace \texttt{WreathMixedHom}. The recursive $c_s$ is proved to count actual conjugacy classes.
+\end{itemize}
+The complete prerequisite ledger records exact declarations, source hashes, Mathlib inputs and compiler evidence. Native checks use Lean~4.36.0-rc2 and Mathlib revision \texttt{65d730f7}. The full standalone proof also compiles on the site's Lean~4.33.1 and Mathlib revision \texttt{0df444a3}, after import and API-name adaptations with unchanged mathematical statements and arguments. Axiom audits contain only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; there is no \texttt{sorry}. This does not assert acceptance by a site's human statement review or any full article-workflow gate.
+
+\begin{thebibliography}{1}
+\bibitem{IO} Mee Seong Im and Can Ozan O\u{g}uz,
+\emph{Natural transformations between induction and restriction on iterated wreath product of symmetric group of order 2},
+arXiv:\href{https://arxiv.org/abs/2106.07776v2}{2106.07776v2}, 9 October 2022.
+Exact references above use the original PDF page numbers.
+\end{thebibliography}
+\end{document}

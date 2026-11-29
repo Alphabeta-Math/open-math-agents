@@ -1,0 +1,55 @@
+Mixed-Hom English / Lean prerequisite ledger
+
+Final standalone snapshot, 30 November 2026. All important vector-space label/quotient/basis/formula/dimension endpoints below compile on the stated actual tensor model. No native workflow acceptance, novelty certification or site submission is asserted. There is one underlying catalogue target, zero qualifying submissions, and no claim to solve the full category-presentation programme.
+
+2. lem:cosets: Recursive left/right coset representatives are complete and unique, and have exact quotient cardinality.
+Status: compiled actual quotient classification plus label-cardinality bridge.
+Assumptions: p,d natural; tower finite groups and first-branch embeddings; no coefficient ring or characteristic assumption.
+Lean: WreathTowerDoubleCosets.leftCosetEquiv, WreathTowerDoubleCosets.rightCosetEquiv, WreathTowerDoubleCosets.recursiveCosetRep_spec, WreathTowerDoubleCosets.leftRep_spec, WreathTowerDoubleCosets.rightRep_spec, WreathTreeMixed.cosetLabels_card_div.
+
+3. lem:double: Recursive overlap/disjoint representatives classify all A_q\A_n/A_p; overlap centralizes Amax, disjoint residual intersection is trivial; label counts are alpha,beta.
+Status: compiled actual tower classification and label counts.
+Assumptions: n=max(p,q)+d; p,q,d natural; no field assumption.
+Lean: WreathTowerDoubleCosets.towerDoubleCosetEquiv, WreathTowerDoubleCosets.doubleRep_spec, WreathTowerDoubleCosets.doubleRep_cover, WreathTowerDoubleCosets.doubleRep_distinct, WreathTowerDoubleCosets.doubleRep_plus_centralizes, WreathTowerDoubleCosets.doubleRep_minus_residual, WreathTreeMixed.overlapLabels_card, WreathTreeMixed.disjointLabels_card_identity.
+
+4. lem:classes: Whole-group conjugacy classes have Sym2(previous labels) plus previous labels; recursive labels correspond to actual conjugacy classes.
+Status: compiled actual equivalences.
+Assumptions: Arbitrary Group H for rank-one wreath classification; recursive tower n natural for actualConjLabels.
+Lean: WreathConjugacy.wreathConjClassesEquiv, WreathConjugacyLabels.actualConjLabels, WreathMixedHom.c_eq_conjClasses, WreathTowerClasses.c_zero, WreathTowerClasses.c_step.
+Scope: The additional class-card recurrence c_(n+1)=c_n(c_n+3)/2 is compiled in a parallel legacy-name environment; its exact immediate constants are separately extracted in mixed-class-declaration-dependencies.json. It is not co-imported with native declarations sharing names.
+
+5. lem:partial: Partial conjugation orbits have the prescribed even/odd recursive labels; normalized odd representative has coordinates(recursiveCosetRep,b;swap); cardinality F=P(c+2^d−1).
+Status: compiled unconditional actual orbit classifier, normalized reps and count.
+Assumptions: s,d natural; no supplied base equivalence in current normalized module; no coefficient assumptions.
+Lean: WreathPartialLabels.partialLabelsEquiv, WreathPartialLabels.partialLabelsEquiv_even, WreathPartialLabels.partialLabelsEquiv_odd, WreathPartialLabels.partialRep, WreathPartialLabels.partialRep_spec, WreathTreeMixed.partialConjLabels_card.
+Scope: Only base conjugacy representative uses quotient out in partialRep; normalized odd-coordinate correction is already in current native WreathPartialLabels.
+
+6. lem:evaluation: All maps between balanced span bimodules correspond to subgroup-fixed generator images; actual all-group-algebra-balanced tensor model agrees with free module on balanced biset.
+Status: compiled generic linear equivalences with concrete tensor construction.
+Assumptions: Groups P,Q,G,H and four homomorphisms; CommRing R; evaluation/transitive equivalence uses proved transitivity, not finiteness.
+Lean: WreathHomBridge.algebraBalancedUniversal, WreathHomBridge.algebraBalancedTensor_equiv, WreathHomBridge.tensorEquiv, WreathHomBridge.tensorEquiv_pure, WreathHomBridge.ind_rightAlgebra, WreathHomBridge.res_leftAlgebra, WreathHomBridge.tensorHomTransport, WreathHomBridge.tensorHomSpace_iff_groupAlgebra, WreathHomBridge.spanHomInvariants.
+Scope: The optional uncompiled GroupAlgebraTensorQuotientDraft.txt is excluded. The proved tensorRelations quantifies over all middle group-algebra elements, not just group-basis relations.
+
+7. lem:fibres: All actual mixed orbits have recursive MixedLabels; overlap slices are actual Amin conjugation, disjoint slices separate each endpoint element.
+Status: compiled unconditional tower-specific flattened quotient equivalence.
+Assumptions: p,q≤m,n; no field assumption.
+Lean: MixedOrbitSlice.slice_iff, MixedOrbitSlice.reaches_slice, MixedOrbitSlice.representativesEquiv, WreathMixedSlices.overlap_pairs, WreathMixedSlices.disjoint_pairs, WreathTowerMixedQuotient.residualQuotientEquiv, WreathTowerMixedQuotient.mixedQuotientEquiv, WreathTowerMixedQuotient.mixedRepresentative_spec, WreathTowerMixedQuotient.partialRepAt_spec.
+Scope: Generic representativesEquiv requires cover,distinct,sliceCover,sliceUnique; the actual TowerMixedQuotient now discharges all four. Final mixedRepresentative uses transported normalized partialRep and recursive doubleRep literally, with a compiled representative/spec theorem.
+
+1. thm:main basis/index and dimension: The recursive labels index a basis of the actual balanced tensor Hom, with integer and displayed rational symmetric dimension.
+Status: compiled unconditional actual indexed orbital basis and dimensions.
+Assumptions: CommRing k for indexed basis; Field k for finrank; no CharZero needed for distinct-orbit basis or dimensions; p,q≤m,n.
+Lean: WreathMixedHom.Hom, WreathMixedHom.finiteTarget, WreathMixedHom.basis, WreathMixedHom.dimension, WreathMixedHom.dimension_rational, WreathMixedHomBasis.
+Scope: This basis has coefficient1 on its orbit. It is not definitionally the unnormalized full-group-average basis displayed in the English theorem; that separate rescaling endpoint is below.
+
+1. thm:main displayed full-average maps: Each displayed sum over all Ap repeats its distinct orbit by the stabilizer cardinal; over a characteristic-zero field these maps give a basis with the exact average generator image.
+Status: compiled unconditional actual tower full-average basis and exact displayed formula on every pure tensor.
+Assumptions: Fintype P; finite target balanced carrier; CommRing R for multiplicity identity; Field k and CharZero k for nonzero stabilizer rescaling; explicit e,rep,hrep supplied to generic basis.
+Lean: FiniteActionAverage.fiber_card, MixedAverageBasis.fullAverage_eq_stabilizer_smul, MixedAverageBasis.fullAverageBasis_generator, WreathHomBridge.actualFullAverageBasis, WreathHomBridge.actualFullAverageBasis_generator, WreathMixedHom.averageBasis, WreathMixedHom.averageBasis_generator, WreathMixedHom.averageBasis_pure, WreathMixedHomAverageBasis, MixedAverageBasis.fullAverage_of_related, MixedAverageInvariant.
+Scope: No remaining label, quotient, basis or pure-tensor formula hypothesis is supplied. Actual e, literal normalized recursive rep and hrep are compiled inputs. Coefficient-one basis remains separately available over arbitrary CommRing; full-average basis uses Field and CharZero for stabilizer-card rescaling. The base conjugacy representative may use .out; fullAverage_of_related proves invariance under changing any representative in its orbit.
+
+The active direct-dependency graph contains 799 declarations; the named subset contains 49 important declarations. Edges are extracted directly from Lean constant types and bodies, including exact Mathlib/core module origins. Current source,olean,compiler/evidence and log hashes are bound in JSON. A fresh cached-import axiom audit of 36 named endpoints, plus the separate actual class-card recurrence, reports only propext, Classical.choice, Quot.sound. No upstream rebuild occurred.
+
+Canonical-definition limit: AlgebraBalancedTensor is the explicit raw tensor quotient by all group-algebra balance relations; its universal property, free balanced-biset coordinates and exterior action are proved. Hom is the full submodule commuting with those actions, equivalently all exterior group-algebra elements. The optional wrapper draft is unused. The base conjugacy representative is allowed to use quotient.out; full-average orbit invariance is proved.
+
+English formal-status paragraphs predating final assembly are superseded by this ledger, while original paper attribution and source corrections remain distinct. Full category local relations/composition, all D presentations and worldwide novelty remain separate.
