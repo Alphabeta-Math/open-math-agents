@@ -22,8 +22,10 @@ import Mathlib.Algebra.Group.ConjFinite
 import Mathlib.LinearAlgebra.Dimension.Free
 
 /-! Full mixed-Hom export from exact attributed sources.
-Only Mathlib imports remain. See dependency-manifest.json for exact snapshots.
-Checker-syntax preparation only: a reviewed upstream statement and exact OMA.solution wrapper are separate prerequisites. No target registration or submission acceptance is claimed. -/
+The candidate statement model is imported first; all remaining imports are Mathlib.
+Source snapshots are retained in the source-attribution comments.
+This exact local candidate statement/proof pair has a checked solution wrapper.
+Upstream human review and statement merge remain separate; no registration or submission acceptance is claimed. -/
 
 /- SOURCE MackeyDiagrams.Embedding; origin=owner; SHA256 aa3743ef693b2ba53a39bf55f97adcb03f9fc8330dce5203bab49b1f4a4566d5
    Exact original source: /home/lazyinspirit/Projects/mackey-bimodule-diagrams-lean/MackeyDiagrams/Embedding.lean
@@ -4152,10 +4154,10 @@ theorem partialLabelsEquiv_odd (s d : ℕ) (a b : A (s+d)) :
   rw [WreathPartialOrbits.class_odd]
   rfl
 
-/- English: Only at the base conjugacy level, choose a representative of the
-already classified actual conjugacy class. No higher coset representative uses
-quotient.out, and all higher partial representatives use the displayed coordinates.
-Changing this base choice within its class leaves every associated orbit sum unchanged. -/
+/- English: The statement defines base representatives directly by finite tree
+recursion, with Sym2.out selecting an ordering of each explicit unordered pair.
+The following lemmas verify their labels; no conjugacy-classification theorem
+is used to define a representative. -/
 set_option maxHeartbeats 2000000 in
 lemma actualConjLabels_even (s : ℕ) (a b : WreathTreeMixed.A s) :
     WreathConjugacyLabels.actualConjLabels (s+1) (ConjClasses.mk (coord a b 1)) =
@@ -4200,7 +4202,7 @@ lemma baseConjRep_spec : ∀ (s : ℕ) (l : ConjLabels s),
 
 /- English main representative theorem: Each displayed recursive partial
 representative has its exact prescribed label under the genuine orbit equivalence.
-The sole arbitrary choice is a representative inside an actual base conjugacy class. -/
+All representatives are the direct recursive data imported from the candidate statement. -/
 set_option maxHeartbeats 2000000 in
 theorem partialRep_spec (s : ℕ) : ∀ (d : ℕ) (l : PartialConjLabels s d),
     partialLabelsEquiv s d (Quotient.mk'' (partialRep s d l))=l := by

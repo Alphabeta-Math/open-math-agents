@@ -3,11 +3,11 @@
   "EnglishProof.tex": "a91802014b968b0df6456e9350d93049136acd977fc69c31b513411573130d7f",
   "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
   "Prerequisites.txt": "96b553bb5edcd2542e4ca3b3b264dd82bf720bb19d6d3b6c1582751daf63c9b3",
-  "ProofCandidate.lean": "e8d5d00ad7964a8ece5e2ad9cffb89a59d87611955d0263b4ecd28cec1b75559",
+  "ProofCandidate.lean": "58f0ad66e8d0af5bf10e832627ee2a35ab3e958316e03668b64aa1c13322e99e",
   "README.md": "833d29ced20275cd3bc6a743549013d14fd3e5c3c769c476687abdd195c72c9a",
   "SourceProofBundle.zip": "cc8dcf429be06a3cc5c21d8f671315f008e42b7d3785a8a2735d993f24c19ebb",
   "StatementCandidate.lean": "cd5e6e587715f6b5562f4ac8f4bf5467f387b82d7429b4347e1743c801aec904",
   "StatementReview.txt": "f3dd13bbb4cc6b2a4f9c6b00eda2797bad95f92f6c109c60e9e6c6a4eadc2d87",
-  "proof-check.json": "385b39e97cb631c60c6d86d1b1d884d9f858ca9bf982a201692c84e058711e22",
+  "proof-check.json": "20b533e1d0f8674c988b0dc22e1a7724ae073716b24c3503e6853e21d9dd6337",
   "statement-check.json": "1f382385ede15b6e29fd1d0acd520374cf6c99baead1c7d3c163ff08f6dcc8fa"
 }
